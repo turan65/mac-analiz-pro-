@@ -16,8 +16,11 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-      - name: Android SDK kur
-        uses: android-actions/setup-android@v3
+      - name: Android SDK ortamını doğrula
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          test -d "$ANDROID_HOME/platforms/android-35"
+          test -d "$ANDROID_HOME/build-tools"
       - name: Gradle kur
         uses: gradle/actions/setup-gradle@v4
         with:
