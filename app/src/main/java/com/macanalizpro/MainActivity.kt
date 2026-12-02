@@ -10,6 +10,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Analytics
 import androidx.compose.material.icons.filled.CalendarMonth
+import androidx.compose.material.icons.filled.Chat
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material3.*
@@ -94,12 +95,14 @@ fun MacAnalizApp() {
                 NavigationBarItem(tab == 0, { tab = 0 }, icon = { Icon(Icons.Default.CalendarMonth, null) }, label = { Text("Maçlar") })
                 NavigationBarItem(tab == 1, { tab = 1 }, icon = { Icon(Icons.Default.Analytics, null) }, label = { Text("Analiz") })
                 NavigationBarItem(tab == 2, { tab = 2 }, icon = { Icon(Icons.Default.Shield, null) }, label = { Text("Kontrol") })
+                NavigationBarItem(tab == 3, { tab = 3 }, icon = { Icon(Icons.Default.Chat, null) }, label = { Text("Asistan") })
             }
         }) { padding ->
             when (tab) {
                 0 -> MatchesScreen(matches, loading, { refresh++ }, Modifier.padding(padding))
                 1 -> AnalysisScreen(matches, Modifier.padding(padding))
-                else -> ControlScreen(Modifier.padding(padding))
+                2 -> ControlScreen(Modifier.padding(padding))
+                else -> AssistantScreen(Modifier.padding(padding))
             }
         }
     }
