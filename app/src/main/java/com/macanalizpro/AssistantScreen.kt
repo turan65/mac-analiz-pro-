@@ -8,7 +8,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Send
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -26,7 +25,8 @@ import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
 
-private const val ASSISTANT_API_URL = "https://mac-analiz-pro.vercel.app/api/chat"
+// Vercel project production domain. The old mac-analiz-pro.vercel.app host is not assigned to this project.
+private const val ASSISTANT_API_URL = "https://mac-analiz-pro-turan19.vercel.app/api/chat"
 
 private data class ChatMessage(val text: String, val fromUser: Boolean)
 
@@ -124,17 +124,10 @@ fun AssistantScreen(modifier: Modifier = Modifier) {
                 ) {
                     Card(
                         modifier = Modifier.fillMaxWidth(0.88f),
-                        colors = CardDefaults.cardColors(
-                            containerColor = if (message.fromUser) Color(0xFF214B43) else Panel
-                        ),
+                        colors = CardDefaults.cardColors(containerColor = if (message.fromUser) Color(0xFF214B43) else Panel),
                         shape = RoundedCornerShape(16.dp)
                     ) {
-                        Text(
-                            message.text,
-                            modifier = Modifier.padding(14.dp),
-                            color = Color.White,
-                            fontSize = 14.sp
-                        )
+                        Text(message.text, modifier = Modifier.padding(14.dp), color = Color.White, fontSize = 14.sp)
                     }
                 }
             }
@@ -152,11 +145,7 @@ fun AssistantScreen(modifier: Modifier = Modifier) {
             Text("Örnek sorular", color = Accent, fontWeight = FontWeight.Bold, fontSize = 12.sp)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf("Son 5 maç formu ne anlatır?", "Gol ortalaması nasıl yorumlanır?").forEach { question ->
-                    OutlinedButton(
-                        onClick = { sendMessage(question) },
-                        enabled = !loading,
-                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)
-                    ) {
+                    OutlinedButton(onClick = { sendMessage(question) }, enabled = !loading, contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)) {
                         Text(question, fontSize = 11.sp, maxLines = 2)
                     }
                 }
@@ -180,18 +169,13 @@ fun AssistantScreen(modifier: Modifier = Modifier) {
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
                 keyboardActions = KeyboardActions(onSend = { sendMessage() })
             )
-            IconButton(
-                onClick = { sendMessage() },
-                enabled = input.isNotBlank() && !loading
-            ) {
+            IconButton(onClick = { sendMessage() }, enabled = input.isNotBlank() && !loading) {
                 Icon(Icons.Default.Send, contentDescription = "Mesaj gönder", tint = if (input.isNotBlank() && !loading) Accent else Muted)
             }
         }
         Text(
             "Bilgilendirme amaçlıdır. Bahis tahmini, oran veya kupon önerisi sunmaz.",
-            color = Muted,
-            fontSize = 10.sp,
-            modifier = Modifier.padding(top = 6.dp)
+            color = Muted, fontSize = 10.sp, modifier = Modifier.padding(top = 6.dp)
         )
     }
 }
