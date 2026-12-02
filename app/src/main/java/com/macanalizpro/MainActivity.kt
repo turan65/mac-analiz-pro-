@@ -163,6 +163,7 @@ fun MacAnalizApp() {
     var loading by remember { mutableStateOf(false) }
     var lastUpdated by remember { mutableStateOf("") }
     var selectedMatch by remember { mutableStateOf<MatchInfo?>(null) }
+    var refreshKey by remember { mutableIntStateOf(0) }
     val context = LocalContext.current
     val favorites = remember {
         mutableStateListOf<String>().apply {
@@ -177,7 +178,7 @@ fun MacAnalizApp() {
             .edit().putStringSet("favorites", favorites.toSet()).apply()
     }
 
-    LaunchedEffect(selectedSport) {
+    LaunchedEffect(selectedSport, refreshKey) {
         while (true) {
             loading = true
             matches = loadMatches(sportChoices[selectedSport])
@@ -205,9 +206,10 @@ fun MacAnalizApp() {
                 MatchDetailScreen(selectedMatch!!, { selectedMatch = null }, Modifier.padding(padding))
             } else when (tab) {
                 0 -> MatchesScreen(
-                    sportChoices[selectedSport], selectedSport, { selectedSport = it; filter = "Tümü" },
+                    selectedSport, { selectedSport = it; filter = "Tümü" },
                     matches, loading, lastUpdated, filter, { filter = it },
-                    favorites.toSet(), ::toggleFavorite, { selectedMatch = it }, { /* auto refresh on next interval */ },
+                    favorites.toSet(), { toggleFavorite(it) },
+                    { selectedMatch = it }, { refreshKey++ },
                     Modifier.padding(padding)
                 )
                 1 -> FavoritesScreen(matches.filter { favorites.contains(it.id) }, favorites.size, { selectedMatch = it }, { toggleFavorite(it.id) }, Modifier.padding(padding))
@@ -220,8 +222,8 @@ fun MacAnalizApp() {
 }
 
 @Composable
-fun MatchesScreen(
-    sport: SportChoice, selectedSport: Int, onSportChange: (Int) -> Unit,
+private fun MatchesScreen(
+    selectedSport: Int, onSportChange: (Int) -> Unit,
     matches: List<MatchInfo>, loading: Boolean, lastUpdated: String,
     filter: String, onFilterChange: (String) -> Unit,
     favorites: Set<String>, onFavorite: (String) -> Unit,
@@ -243,11 +245,7 @@ fun MatchesScreen(
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 sportChoices.forEachIndexed { index, choice ->
-                    FilterChip(
-                        selected = selectedSport == index,
-                        onClick = { onSportChange(index) },
-                        label = { Text(choice.label, maxLines = 1) }
-                    )
+                    FilterChip(selected = selectedSport == index, onClick = { onSportChange(index) }, label = { Text(choice.label, maxLines = 1) })
                 }
             }
         }
