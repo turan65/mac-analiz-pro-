@@ -66,7 +66,7 @@ private suspend fun loadMatches(): List<MatchInfo> = withContext(Dispatchers.IO)
                         else { away = name; ascore = team.optString("score", "") }
                     }
                     val status = comp.optJSONObject("status")?.optJSONObject("type")?.optString("shortDetail").orEmpty().ifBlank { "Programda" }
-                    val score = if (hs.isNotBlank() && ascore.isNotBlank()) hs + " - " + ascore else event.optString("date").take(16).takeLast(5)
+                    val score = if (hs.isNotBlank() && ascore.isNotBlank()) hs + " - " + ascore else event.optString("date").let { if (it.length >= 16) it.substring(11, 16) else "" }
                     all.add(MatchInfo(event.optString("id", code + i), leagueName, home, away, score, status))
                 }
             }
