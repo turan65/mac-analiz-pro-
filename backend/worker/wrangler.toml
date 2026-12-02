@@ -1,0 +1,6 @@
+name = "mac-analiz-pro-assistant"
+main = "src/index.js"
+compatibility_date = "2026-12-02"
+
+[vars]
+OPENAI_MODEL = "gpt-6.2-astra"
