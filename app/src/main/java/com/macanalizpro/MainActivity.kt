@@ -27,10 +27,10 @@ import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
 
-private val Bg = Color(0xFF0B1220)
-private val Panel = Color(0xFF151F30)
-private val Accent = Color(0xFF55D6A5)
-private val Muted = Color(0xFF9AA9BD)
+val Bg = Color(0xFF0B1220)
+val Panel = Color(0xFF151F30)
+val Accent = Color(0xFF55D6A5)
+val Muted = Color(0xFF9AA9BD)
 
 data class MatchInfo(val id: String, val league: String, val home: String, val away: String, val score: String, val status: String)
 
