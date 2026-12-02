@@ -25,14 +25,14 @@ export default async function handler(request) {
 
   let body;
   try {
-    body = typeof request.body === "object" && request.body !== null
-      ? request.body
-      : await request.json();
+    // Vercel Request.body bir ReadableStream'dir; JSON nesnesi değildir.
+    // request.json() gelen POST gövdesini doğru şekilde çözer.
+    body = await request.json();
   } catch {
     return respond(400, { error: "Geçersiz JSON isteği." });
   }
 
-  const message = typeof body.message === "string" ? body.message.trim() : "";
+  const message = typeof body?.message === "string" ? body.message.trim() : "";
   if (!message || message.length > 4000) {
     return respond(400, { error: "Mesaj boş olamaz ve 4000 karakteri aşamaz." });
   }
